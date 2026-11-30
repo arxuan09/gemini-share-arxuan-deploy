@@ -368,9 +368,21 @@ Content-Type: application/json
   "model": "gemini-4-neon",        // 本轮使用的模型名，见下表
   "messages": [
     { "content": { "parts": ["用户这条消息的纯文本"] } }
-  ]
+  ],
+  "car_id": 12,                    // 本轮用的车（号池账号）的 ID
+  "car_name": "car-01",            // 车的名字，就是一键登录链接里 car= 的值
+  "car_email": "xxx@gmail.com",    // 这辆车的 Google 账号邮箱
+  "thinking_level": "high"         // 思考等级：low / medium / high，没有时为空串
 }
 ```
+
+| 字段 | 说明 |
+| --- | --- |
+| `car_id` / `car_name` / `car_email` | 这条消息实际用的是号池里哪个账号。可以用来按车统计用量、排查某个号的问题。邮箱是添加账号时网关自动识别的，没识别到时为空串 |
+| `thinking_level` | 用户在 Gemini 模型菜单「思考等级」里选的档位：`low`（低）/ `medium`（中）/ `high`（高）。「自动」模式没有思考等级，为空串。开启「Pro 降级」时按实际发给 Gemini 的档位填 |
+
+- 这四个字段 v1.0.57 起才有，**每次请求都会带**（没有值时 `car_id` 为 `0`、其余为空串）。不需要的话忽略即可，老的用户中心不用改。
+- 想按思考等级分别限速时，用 `model` + `thinking_level` 组合判断即可，例如「`gemini-4-neon` 的 `high` 每天 20 次」。
 
 期望响应（HTTP 200）：
 
@@ -390,7 +402,7 @@ Content-Type: application/json
 
 **调用时机**：一轮对话成功完成后，异步调用。不配置就不会调用。
 
-请求格式和 Limit 完全一样，期望响应 `{"status": "recorded"}`。返回其他值只记日志，不影响用户，**不要**用它阻塞业务。
+请求格式和 Limit 完全一样（同样带 `car_*` 和 `thinking_level`），期望响应 `{"status": "recorded"}`。返回其他值只记日志，不影响用户，**不要**用它阻塞业务。
 
 ### 模型名
 
