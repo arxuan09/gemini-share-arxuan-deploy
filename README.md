@@ -714,6 +714,7 @@ POST /api/admin/accounts/batch-import-status  查进度和逐行结果
 POST /api/admin/accounts/list       { "enabled": true, "q": "关键词" }   # q 匹配名称 / 备注 / 邮箱；返回含明文 Cookie
 POST /api/admin/accounts/get        { "id": 1 }
 POST /api/admin/accounts/delete     { "id": 1 }
+POST /api/admin/accounts/batch-delete  { "account_ids": [1,2] }   # 批量删除，返回 deleted / failed 和逐个结果
 POST /api/admin/accounts/bootstrap  { "id": 1 }     # 立即重新初始化
 POST /api/admin/accounts/rotate     { "id": 1 }     # 立即换发一次 Cookie
 POST /api/admin/accounts/batch-set-proxy  { "account_ids": [1,2], "mode": "smart" }   # mode: smart / fixed（带 proxy_id）/ clear
